@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset */
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Roboto', sans-serif; }
+        body { background:#0a0a0a; color:#fff; }
+
+        /* Header */
+        header { display:flex; justify-content:space-between; align-items:center; padding:20px; background:#111; border-bottom: 1px solid #222; }
+        header h1 { color:#0ff; letter-spacing:2px; }
+        nav a { color:#0ff; margin-left:20px; text-decoration:none; transition:0.3s; }
+        nav a:hover { color:#0f0; }
+
+        /* Hero */
+        .hero { display:flex; flex-direction:column; align-items:center; justify-content:center; height:70vh; background:linear-gradient(135deg,#0ff1,#08f); text-align:center; }
+        .hero h2 { font-size:3rem; margin-bottom:20px; color:#fff; }
+        .hero button { padding:10px 25px; font-size:1.2rem; border:none; background:#0ff; color:#000; cursor:pointer; transition:0.3s; }
+        .hero button:hover { background:#08f; color:#fff; }
+
+        /* Products Grid */
+        .products { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px; padding:50px; }
+        .product-card { background:#111; padding:20px; border:1px solid #222; border-radius:10px; text-align:center; transition:0.3s; }
+        .product-card:hover { border-color:#0ff; box-shadow:0 0 20px #0ff55; }
+        .product-card img { width:100%; height:200px; object-fit:cover; border-radius:5px; margin-bottom:15px; }
+        .product-card h3 { margin-bottom:10px; color:#0ff; }
+        .product-card p { margin-bottom:15px; color:#aaa; }
+        .product-card button { padding:8px 20px; border:none; background:#0ff; color:#000; cursor:pointer; transition:0.3s; }
+        .product-card button:hover { background:#08f; color:#fff; }
+
+        /* Cart Popup */
+        #cart { position:fixed; top:20px; right:20px; background:#111; border:1px solid #0ff; padding:15px; border-radius:10px; min-width:250px; display:none; z-index:100; }
+        #cart h4 { margin-bottom:10px; color:#0ff; }
+        #cart ul { list-style:none; max-height:200px; overflow-y:auto; margin-bottom:10px; }
+        #cart li { margin-bottom:5px; }
+        #cart button { padding:5px 10px; background:#0ff; color:#000; border:none; cursor:pointer; }
+
+        /* Footer */
+        footer { text-align:center; padding:20px; border-top:1px solid #222; color:#555; }
+
+        /* Responsive */
+        @media(max-width:768px){
+            .hero h2{ font-size:2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>FUTURE SHOP</h1>
+        <nav>
+            <a href="#products">Shop</a>
+            <a href="#">About</a>
+            <a href="#" id="cart-btn">Cart</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>High-Tech Gear for Tomorrow</h2>
+        <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+    </section>
+
+    <section class="products" id="products">
+        <div class="product-card">
+            <img src="https://via.placeholder.com/300x200" alt="Product 1">
+            <h3>Gadget One</h3>
+            <p>$99.99</p>
+            <button onclick="addToCart('Gadget One', 99.99)">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="https://via.placeholder.com/300x200" alt="Product 2">
+            <h3>Gadget Two</h3>
+            <p>$149.99</p>
+            <button onclick="addToCart('Gadget Two', 149.99)">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="https://via.placeholder.com/300x200" alt="Product 3">
+            <h3>Gadget Three</h3>
+            <p>$199.99</p>
+            <button onclick="addToCart('Gadget Three', 199.99)">Add to Cart</button>
+        </div>
+    </section>
+
+    <div id="cart">
+        <h4>Your Cart</h4>
+        <ul id="cart-items"></ul>
+        <strong>Total: $<span id="cart-total">0.00</span></strong><br><br>
+        <button onclick="checkout()">Checkout</button>
+    </div>
+
+    <footer>
+        &copy; 2026 Future Shop. All rights reserved.
+    </footer>
+
+    <script>
+        let cart = [];
+        const cartBtn = document.getElementById('cart-btn');
+        const cartPopup = document.getElementById('cart');
+
+        cartBtn.addEventListener('click', ()=>{
+            cartPopup.style.display = cartPopup.style.display === 'block' ? 'none' : 'block';
+        });
+
+        function addToCart(name, price){
+            cart.push({name, price});
+            updateCart();
+            cartPopup.style.display = 'block';
+        }
+
+        function updateCart(){
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            cartItems.innerHTML = '';
+            let total = 0;
+            cart.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = `${item.name} - $${item.price.toFixed(2)}`;
+                cartItems.appendChild(li);
+                total += item.price;
+            });
+            cartTotal.textContent = total.toFixed(2);
+        }
+
+        function checkout(){
+            alert('Checkout functionality not implemented.');
+        }
+    </script>
+</body>
+</html>
